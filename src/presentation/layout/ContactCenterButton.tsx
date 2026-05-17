@@ -2,10 +2,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { MdSupportAgent } from "react-icons/md";
 import { CloseIcon } from "../../shared/ui/icons";
 import "./ContactCenterButton.css";
+import ChatbotWidget from "./ChatbotWidget";
 import ContactCenterMenu from "./ContactCenterMenu";
 
 function ContactCenterButton() {
   const [open, setOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const menuId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -33,7 +35,17 @@ function ContactCenterButton() {
 
   return (
     <div className={`contact-center${open ? " is-open" : ""}`} ref={containerRef}>
-      {open && <ContactCenterMenu id={menuId} onSelect={() => setOpen(false)} />}
+      {chatOpen && <ChatbotWidget onClose={() => setChatOpen(false)} />}
+      {open && (
+        <ContactCenterMenu
+          id={menuId}
+          onOpenChat={() => {
+            setOpen(false);
+            setChatOpen(true);
+          }}
+          onSelect={() => setOpen(false)}
+        />
+      )}
 
       <button
         type="button"
@@ -41,7 +53,10 @@ function ContactCenterButton() {
         aria-controls={open ? menuId : undefined}
         aria-expanded={open}
         aria-label={open ? "Cerrar centro de contacto" : "Abrir centro de contacto"}
-        onClick={() => setOpen((isOpen) => !isOpen)}
+        onClick={() => {
+          setChatOpen(false);
+          setOpen((isOpen) => !isOpen);
+        }}
       >
         {open ? <CloseIcon size={30} /> : <MdSupportAgent size={32} />}
       </button>

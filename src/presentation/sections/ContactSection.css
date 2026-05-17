@@ -76,7 +76,13 @@
   text-decoration: none;
 }
 .gtc-contact__cta:hover {
-  background: var(--gtc-cyan-500);
+  background: linear-gradient(
+  120deg,
+  #6a3d8f 0%,
+  #a65b2f 30%,
+  #f5b000 60%,
+  #ff8a3d 100%
+  );
   color: var(--gtc-white);
   transform: translateY(-2px);
   box-shadow: 0 14px 32px rgba(0,182,230,0.42);

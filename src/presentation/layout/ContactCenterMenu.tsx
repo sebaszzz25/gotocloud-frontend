@@ -5,6 +5,7 @@ import "./ContactCenterButton.css";
 
 type ContactCenterMenuProps = {
   id: string;
+  onOpenChat: () => void;
   onSelect: () => void;
 };
 
@@ -24,14 +25,9 @@ const contactActions = [
     href: CONTACT_INFO.phoneHref,
     icon: <PhoneIcon size={24} />,
   },
-  {
-    label: "Correo",
-    href: `mailto:${CONTACT_INFO.emails[0]}`,
-    icon: <MailIcon size={24} />,
-  },
 ];
 
-function ContactCenterMenu({ id, onSelect }: ContactCenterMenuProps) {
+function ContactCenterMenu({ id, onOpenChat, onSelect }: ContactCenterMenuProps) {
   return (
     <div className="contact-center-menu" id={id} role="menu" aria-label="Opciones de contacto">
       {contactActions.map((action) => (
@@ -50,6 +46,21 @@ function ContactCenterMenu({ id, onSelect }: ContactCenterMenuProps) {
           {action.icon}
         </a>
       ))}
+
+      <button
+        type="button"
+        className="contact-center-menu__item"
+        aria-label="Correo"
+        title="Correo"
+        role="menuitem"
+        onClick={() => {
+          onOpenChat();
+          onSelect();
+        }}
+      >
+        <span className="contact-center-menu__label">Correo</span>
+        <MailIcon size={24} />
+      </button>
     </div>
   );
 }
