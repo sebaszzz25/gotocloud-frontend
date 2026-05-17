@@ -21,7 +21,6 @@ export async function sendChatbotMessage(
     body: JSON.stringify({
       message: request.message,
       session_id: request.sessionId,
-      model: request.model,
     }),
     signal,
   });
@@ -31,9 +30,8 @@ export async function sendChatbotMessage(
     try {
       const body = await response.json();
       message = body.detail ?? message;
-    } catch(e) {
-      //message = response.statusText || message;
-      console.log(e)
+    } catch {
+      message = response.statusText || message;
     }
     throw new Error(message);
   }
